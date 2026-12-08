@@ -71,9 +71,6 @@ def convert_str(path: str):
 #execute main
 def main():
     ascii_img = convert_str(r"C:/Users/lou/Pictures/hands.jpg")
-    name = input("image name: ")
-    with open("{}.txt".format(name), "w") as f:
-        f.write(ascii_img)
     print(ascii_img)
 
 
