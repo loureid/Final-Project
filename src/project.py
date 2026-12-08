@@ -56,6 +56,7 @@ def ascii_conversion(image: Image):
 #convert new ascii image to a string
 def convert_str(path: str):
     image = Image.open(path)
+    image.show()
     image = resize_img(image)
     greyscale_image = greyscale(image)
     ascii_str = ascii_conversion(greyscale_image)
