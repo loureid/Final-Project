@@ -65,6 +65,9 @@ def convert_str(path: str):
 
 def main():
     ascii_img = convert_str(r"C:/Users/lou/Pictures/hands.jpg")
+    name = input("name your file: ")
+    with open("{}.txt".format(name), "w") as new_file:
+        new_file.write(ascii_img)
     print(ascii_img)
 
 
