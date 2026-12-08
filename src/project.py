@@ -7,10 +7,7 @@ import numpy as np
 
 #define/assign grayscale values 
 CHAR = (
-    "$@B%8&WM#*oahkbdpqwm"
-    "ZO0QLCJUYXzcvunxrjft"
-    "/|()1}{[]?-_+~<>i!lI;:,"
-    "^`'. "
+    "@%#*+=-:."
 )
 #comb through values using bisect_left in new function
     #bisect will maintain each values appropriate spot in the image
@@ -29,7 +26,7 @@ def comb_closest(img_list: list[int], img_number: int):
 
 
 #resize image
-def resize_img(image: Image, new_width: int=300):
+def resize_img(image: Image, new_width: int=100):
     width, height = image.size
     new_height = int((new_width * height/width)/2.5)
     return image.resize((round(new_width), round(new_height)))
@@ -40,18 +37,15 @@ def greyscale(image: Image):
 
 
 #convert image to ascii
-def ascii_conversion(image: Image, light_mode: bool = True):
+def ascii_conversion(image: Image):
     pix = np.array(image.getdata())
-    direction = 1 if light_mode else -1 
-    #this will help ensure the ascii prints correctly depending on light vs dark mode
-    char = CHAR[::direction]
     min_pix = pix.min()
     max_pix = pix.max()
     lst = np.arange(min_pix, max_pix+1)
-    lchunks = np.array_split(lst, len(char))
+    lchunks = np.array_split(lst, len(CHAR))
 
     values = [chunk[0] for chunk in lchunks]
-    avg_vals = dict(zip(values, char))
+    avg_vals = dict(zip(values, CHAR))
     ascii_str = ''.join(
         avg_vals[comb_closest(values, pixel)]
         for pixel in pix
