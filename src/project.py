@@ -1,16 +1,14 @@
-#import image with pillow
-#import numpy 
-#import bisect
 from PIL import Image
 from bisect import bisect_left
 import numpy as np
 
-#define/assign grayscale values 
+
+
 CHAR = (
     "@%#*+=-:."
 )
-#comb through values using bisect_left in new function
-    #bisect will maintain each values appropriate spot in the image
+
+
 def comb_closest(img_list: list[int], img_number: int):
     point = bisect_left(img_list, img_number)
     if point == 0:
@@ -25,18 +23,16 @@ def comb_closest(img_list: list[int], img_number: int):
         return before
 
 
-#resize image
 def resize_img(image: Image, new_width: int=100):
     width, height = image.size
     new_height = int((new_width * height/width)/2.5)
     return image.resize((round(new_width), round(new_height)))
 
-#convert image to greyscale
+
 def greyscale(image: Image):
     return image.convert("L")
 
 
-#convert image to ascii
 def ascii_conversion(image: Image):
     pix = np.array(image.getdata())
     min_pix = pix.min()
@@ -53,7 +49,6 @@ def ascii_conversion(image: Image):
     return ascii_str
 
 
-#convert new ascii image to a string
 def convert_str(path: str):
     image = Image.open(path)
     image.show()
@@ -68,7 +63,6 @@ def convert_str(path: str):
     return ascii_img
 
 
-#execute main
 def main():
     ascii_img = convert_str(r"C:/Users/lou/Pictures/hands.jpg")
     print(ascii_img)
