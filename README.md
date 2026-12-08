@@ -1,7 +1,7 @@
 # Everything is Better in ASCII!
 
 ## Demo
-Demo Video: <URL>
+Demo Video: <https://youtu.be/fQCrp-QdsQo>
 
 ## GitHub Repository
 GitHub Repo: <https://github.com/loureid/Final-Project>
